@@ -1,19 +1,10 @@
-/**
- * @providesModule react-native-imei
- */
+import { NativeModules, Platform } from 'react-native';
 
-var ReactNative = require('react-native');
-
-if (ReactNative.Platform.OS === "android") {
-    module.exports = {
-        getImei: function () {
-            return ReactNative.NativeModules.IMEI.getImei();
-        }
-    };
-} else {
-    module.exports = {
-        getImei: function () {
-            throw new Error("Not supported");
-        }
-    }
+export function getImei() {
+  if (Platform.OS !== 'android') {
+    return Promise.reject(new Error('Not supported'));
+  }
+  return NativeModules.IMEI.getImei();
 }
+
+export default { getImei };

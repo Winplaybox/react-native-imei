@@ -1,14 +1,15 @@
 {
-  "name": "react-native-imei",
-  "version": "0.0.1",
-  "description": "Get IMEI in react-native (Android only)",
+  "name": "rn-imei",
+  "version": "2.0.0",
+  "description": "Get the IMEI in React Native (Android only; not available to regular apps on Android 10+)",
   "main": "imei.js",
   "repository": {
     "type": "git",
-    "url": "git@github.com:Winplaybox/react-native-imei.git"
+    "url": "git+https://github.com/Winplaybox/react-native-imei.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "author": "winplaybox",
   "license": "MIT",
@@ -22,5 +23,19 @@
   "bugs": {
     "url": "https://github.com/Winplaybox/react-native-imei/issues"
   },
-  "homepage": "https://github.com/Winplaybox/react-native-imei#react-native-imei"
+  "homepage": "https://github.com/Winplaybox/react-native-imei#react-native-imei",
+  "types": "imei.d.ts",
+  "peerDependencies": {
+    "react-native": "*"
+  },
+  "files": [
+    "android",
+    "imei.js",
+    "imei.d.ts",
+    "!android/build",
+    "!android/.gradle"
+  ],
+  "scripts": {
+    "test": "node -e \"process.exit(0)\""
+  }
 }

@@ -1,4 +1,4 @@
-## react-native-imei
+## rn-imei
 
 A library for React Native apps to easily get the IMEI (International Mobile Equipment Identity) for both single- and multi-SIM devices running Android 4.1+.
 
@@ -10,6 +10,8 @@ Exception is thrown if:
   * Device is not Android device
 
 ## Warning!
+
+**On Android 10 (API 29) and newer, regular apps cannot read the IMEI** — the call rejects with `E_IMEI_UNAVAILABLE`. This package only returns a value on Android 9 and below, or for privileged (system / carrier) apps. Consider `ANDROID_ID` / an app-generated UUID instead.
 
 In almost all cases, you do not want to be using the IMEI. It is only available on Android devices with a SIM slot, and [Android 10+ requires special permissions to read it](https://developer.android.com/about/versions/10/privacy/changes#non-resettable-device-ids).
 
@@ -26,20 +28,26 @@ Apple does not allow apps to access device identiying information such as IMEI. 
 ## Installation
 
 ```
-npm install react-native-imei --save
+npm install rn-imei --save
 
 # or with yarn
-yarn add react-native-imei
+yarn add rn-imei
 
 # Remember to link after install!
-react-native link react-native-imei
+react-native link rn-imei
 ```
 
 ## Example
 
 ```javascript
-const IMEI = require('react-native-imei');
-IMEI.getImei().then(imeiList => {
+import { getImei } from 'rn-imei';
+getImei().then(imeiList => {
 	console.log(imeiList); // prints ["AABBBBBBCCCCCCD"]
 });
 ```
+
+
+## Changelog
+
+### 2.0.0
+- Published as `rn-imei`. Android: AGP 8, SDK 35, namespace. Permission is now checked on every API level; clear rejection on Android 10+. ES module export + typings. CI, Dependabot, publish workflow.
