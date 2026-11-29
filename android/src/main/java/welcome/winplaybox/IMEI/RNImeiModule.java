@@ -34,6 +34,9 @@ public class RNImeiModule extends ReactContextBaseJavaModule {
     public void getImei(Promise promise) {
         if (!hasPermission()) {
             promise.reject(new RuntimeException("Missing permission " + Manifest.permission.READ_PHONE_STATE));
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            // Android 10+ only allows the IMEI for privileged (system / carrier) apps.
+            promise.reject("E_IMEI_UNAVAILABLE", "IMEI is not accessible to regular apps on Android 10+");
         } else {
             if (Build.VERSION.SDK_INT >= 23) {
                 int count = tm.getPhoneCount();
@@ -53,9 +56,7 @@ public class RNImeiModule extends ReactContextBaseJavaModule {
     }
 
     private boolean hasPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            return reactContext.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
-        } else return true;
+        return reactContext.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
     }
 
 }

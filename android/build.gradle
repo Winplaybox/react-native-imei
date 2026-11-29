@@ -1,36 +1,48 @@
 buildscript {
-    repositories {
-        jcenter()
-        google()
+    if (project == rootProject) {
+        repositories {
+            google()
+            mavenCentral()
+        }
+        dependencies {
+            classpath 'com.android.tools.build:gradle:8.7.3'
+        }
     }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:3.3.2'
-    }
-}
-repositories {
-    google()
-    mavenCentral()
-    jcenter()
 }
 
 apply plugin: 'com.android.library'
 
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
 android {
-    compileSdkVersion 28
+    namespace "welcome.winplaybox.IMEI"
+    compileSdk safeExtGet('compileSdkVersion', 35)
 
     defaultConfig {
-        minSdkVersion 16
-        targetSdkVersion 28
-        versionCode 2
-        versionName "1.2"
+        minSdk safeExtGet('minSdkVersion', 24)
+        targetSdk safeExtGet('targetSdkVersion', 35)
     }
-    lintOptions {
+    lint {
         abortOnError false
         warning 'InvalidPackage'
     }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        url "$rootDir/../node_modules/react-native/android"
+    }
+    google()
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.facebook.react:react-native:+'
+    implementation "com.facebook.react:react-android"
 }
