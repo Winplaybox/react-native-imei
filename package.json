@@ -5,7 +5,7 @@
   "main": "imei.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Winplaybox/react-native-imei.git"
+    "url": "git+https://github.com/winplaybox-npm/react-native-imei.git"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
@@ -21,9 +21,9 @@
     "imei"
   ],
   "bugs": {
-    "url": "https://github.com/Winplaybox/react-native-imei/issues"
+    "url": "https://github.com/winplaybox-npm/react-native-imei/issues"
   },
-  "homepage": "https://github.com/Winplaybox/react-native-imei#react-native-imei",
+  "homepage": "https://github.com/winplaybox-npm/react-native-imei#readme",
   "types": "imei.d.ts",
   "peerDependencies": {
     "react-native": "*"
